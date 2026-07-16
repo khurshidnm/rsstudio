@@ -13,10 +13,10 @@ export interface TestimonialItem {
   avatarId: string;
 }
 
-export interface PricingTier {
+export interface PricingLineItem {
   name: string;
+  desc: string;
   unit: string;
-  features: string[];
 }
 
 export interface Translation {
@@ -58,11 +58,13 @@ export interface Translation {
     eyebrow: string;
     heading: string;
     note: string;
-    mostBooked: string;
-    selectPrefix: string;
-    hourly: PricingTier;
-    halfday: PricingTier;
-    fullday: PricingTier;
+    items: {
+      studioUse: PricingLineItem;
+      reels: PricingLineItem;
+      podcastNoEdit: PricingLineItem;
+      podcastTwo: PricingLineItem;
+      podcastThree: PricingLineItem;
+    };
   };
   gallery: {
     eyebrow: string;
@@ -150,24 +152,14 @@ export const TRANSLATIONS: Record<LangCode, Translation> = {
     },
     pricing: {
       eyebrow: 'ЦЕНЫ',
-      heading: 'Простые и гибкие пакеты.',
+      heading: 'Стоимость услуг.',
       note: 'Многодневные и продакшн-пакеты — по запросу.',
-      mostBooked: 'ПОПУЛЯРНЫЙ ВЫБОР',
-      selectPrefix: 'Выбрать',
-      hourly: {
-        name: 'Почасовая',
-        unit: 'сум / час',
-        features: ['Полный доступ к студии', 'Базовая настройка света', 'Самостоятельная работа'],
-      },
-      halfday: {
-        name: 'Полдня',
-        unit: 'сум / 4 часа',
-        features: ['Полный доступ к студии и технике', 'Настройка света и звука включена', 'Техник на площадке'],
-      },
-      fullday: {
-        name: 'Полный день',
-        unit: 'сум / 8 часов',
-        features: ['Полный доступ к студии', 'Мультикамерная съёмка и звук', 'Персональный техник и поддержка'],
+      items: {
+        studioUse: { name: 'Аренда студии', desc: 'Свет, микрофон', unit: 'сум / 1 час' },
+        reels: { name: 'Reels', desc: 'Съёмка + монтаж', unit: 'сум' },
+        podcastNoEdit: { name: 'Подкаст', desc: 'без монтажа', unit: 'сум' },
+        podcastTwo: { name: 'Подкаст', desc: '2 человека + монтаж', unit: 'сум' },
+        podcastThree: { name: 'Подкаст', desc: '3 человека + монтаж', unit: 'сум' },
       },
     },
     gallery: { eyebrow: 'ГАЛЕРЕЯ', heading: 'Внутри студии.' },
@@ -271,24 +263,14 @@ export const TRANSLATIONS: Record<LangCode, Translation> = {
     },
     pricing: {
       eyebrow: 'NARXLAR',
-      heading: 'Oddiy va moslashuvchan paketlar.',
+      heading: 'Xizmatlar narxi.',
       note: "Ko'p kunlik va prodakshn paketlari so'rov asosida.",
-      mostBooked: "ENG KO'P TANLANGAN",
-      selectPrefix: 'Tanlash',
-      hourly: {
-        name: 'Soatlik',
-        unit: "so'm / soat",
-        features: ["To'liq studiya kirish", "Asosiy yorug'lik sozlamasi", 'Mustaqil ishlash'],
-      },
-      halfday: {
-        name: 'Yarim kun',
-        unit: "so'm / 4 soat",
-        features: ["To'liq studiya va jihozlarga kirish", "Yorug'lik va ovoz sozlamasi kiritilgan", 'Joyida texnik'],
-      },
-      fullday: {
-        name: "To'liq kun",
-        unit: "so'm / 8 soat",
-        features: ["To'liq studiya kirish", "Ko'p kamerali suratga olish va ovoz", 'Shaxsiy texnik va yordam'],
+      items: {
+        studioUse: { name: 'Umumiy studiyadan foydalanish', desc: 'Chiroqlar, mikrofon', unit: "so'm / 1 soat" },
+        reels: { name: 'Reels', desc: 'Syomka + montaj', unit: "so'm" },
+        podcastNoEdit: { name: 'Podcast', desc: 'montajsiz', unit: "so'm" },
+        podcastTwo: { name: 'Podcast', desc: '2 kishilik + montaj', unit: "so'm" },
+        podcastThree: { name: 'Podcast', desc: '3 kishilik + montaj', unit: "so'm" },
       },
     },
     gallery: { eyebrow: 'GALEREYA', heading: 'Studiya ichida.' },
@@ -392,24 +374,14 @@ export const TRANSLATIONS: Record<LangCode, Translation> = {
     },
     pricing: {
       eyebrow: 'PRICING',
-      heading: 'Simple, flexible packages.',
+      heading: 'Service pricing.',
       note: 'Custom multi-day and production packages available on request.',
-      mostBooked: 'MOST BOOKED',
-      selectPrefix: 'Select',
-      hourly: {
-        name: 'Hourly',
-        unit: 'UZS / hour',
-        features: ['Full studio access', 'Basic lighting setup', 'Self-operated'],
-      },
-      halfday: {
-        name: 'Half-Day',
-        unit: 'UZS / 4 hours',
-        features: ['Full studio + gear access', 'Lighting & audio setup included', 'On-site technician'],
-      },
-      fullday: {
-        name: 'Full-Day',
-        unit: 'UZS / 8 hours',
-        features: ['Full studio access', 'Multi-camera + audio setup', 'Dedicated technician & support'],
+      items: {
+        studioUse: { name: 'Studio rental', desc: 'Lights, microphone', unit: 'UZS / 1 hour' },
+        reels: { name: 'Reels', desc: 'Filming + editing', unit: 'UZS' },
+        podcastNoEdit: { name: 'Podcast', desc: 'no editing', unit: 'UZS' },
+        podcastTwo: { name: 'Podcast', desc: '2 people + editing', unit: 'UZS' },
+        podcastThree: { name: 'Podcast', desc: '3 people + editing', unit: 'UZS' },
       },
     },
     gallery: { eyebrow: 'GALLERY', heading: 'Inside the studio.' },
