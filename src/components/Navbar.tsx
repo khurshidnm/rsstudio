@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLanguage, LANG_CODES } from '../i18n/LanguageContext';
+import { useBookingModal } from '../context/BookingModalContext';
 import logo from '../assets/images/logo.svg';
 import styles from './Navbar.module.css';
 
@@ -10,12 +11,9 @@ const NAV_LINKS = [
   { href: '#contact', key: 'contact' as const },
 ];
 
-interface NavbarProps {
-  onBookClick: () => void;
-}
-
-export function Navbar({ onBookClick }: NavbarProps) {
+export function Navbar() {
   const { t, lang, setLang } = useLanguage();
+  const { open: openBooking } = useBookingModal();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const langSwitch = (
@@ -47,7 +45,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
       </div>
 
       <div className={styles.rightGroup}>
-        <button type="button" className={styles.cta} onClick={onBookClick}>
+        <button type="button" className={styles.cta} onClick={openBooking}>
           {t.nav.cta}
         </button>
         <button

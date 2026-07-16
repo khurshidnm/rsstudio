@@ -1,6 +1,7 @@
 import type { PricingPlan } from '../data/pricing';
 import type { PricingTier } from '../i18n/translations';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useBookingModal } from '../context/BookingModalContext';
 import { useReveal } from '../hooks/useReveal';
 import styles from './Pricing.module.css';
 
@@ -12,6 +13,7 @@ interface PricingCardProps {
 
 export function PricingCard({ plan, tier, delay }: PricingCardProps) {
   const { t } = useLanguage();
+  const { open: openBooking } = useBookingModal();
   const { ref, visible } = useReveal<HTMLDivElement>();
 
   return (
@@ -35,9 +37,13 @@ export function PricingCard({ plan, tier, delay }: PricingCardProps) {
         </div>
       ))}
 
-      <a href="#contact" className={plan.highlight ? styles.ctaHighlight : styles.cta}>
+      <button
+        type="button"
+        className={plan.highlight ? styles.ctaHighlight : styles.cta}
+        onClick={openBooking}
+      >
         {t.pricing.selectPrefix} {tier.name}
-      </a>
+      </button>
     </div>
   );
 }
