@@ -1,0 +1,234 @@
+.section {
+  padding: var(--section-y) var(--section-x);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+}
+
+.info,
+.panel {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.info.visible,
+.panel.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  margin: 14px 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-muted-62);
+  margin: 0 0 36px;
+  max-width: 420px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.rowIcon {
+  color: var(--color-accent);
+  font-size: 18px;
+}
+
+.rowLabel {
+  font-size: 12px;
+  color: var(--color-text-muted-45);
+  margin-bottom: 2px;
+}
+
+.rowValue {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rowLink {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rowLink:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.mapLink:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panelHeading {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.panelSub {
+  font-size: 14px;
+  color: var(--color-text-muted-55);
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.telegramBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-telegram);
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.telegramBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(34, 158, 217, 0.35);
+}
+
+.callBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.callBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.btnIcon {
+  font-size: 22px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 8px 0;
+}
+
+.followLabel {
+  font-size: 12px;
+  color: var(--color-text-muted-45);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.followRow {
+  display: flex;
+  gap: 12px;
+}
+
+.followBtnTelegram,
+.followBtnInstagram {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #16181c;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted-85);
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.followBtnTelegram:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 158, 217, 0.5);
+}
+
+.followBtnInstagram:hover {
+  transform: translateY(-2px);
+  border-color: rgba(225, 48, 108, 0.5);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .panel {
+    padding: 28px;
+  }
+}
