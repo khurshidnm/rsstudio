@@ -1,12 +1,8 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import logo from '../assets/images/logo.svg';
 import { TelegramIcon, InstagramIcon } from './icons/SocialIcons';
+import { PHONE_E164, PHONE_DISPLAY, TELEGRAM_URL, INSTAGRAM_URL } from '../data/contactInfo';
 import styles from './Footer.module.css';
-
-const PHONE_E164 = '+998998997476';
-const PHONE_DISPLAY = '+998 99 899 74 76';
-const TELEGRAM_URL = 'https://t.me/rsstudio_uz';
-const INSTAGRAM_URL = 'https://www.instagram.com/rsstudio_uz/';
 
 export function Footer() {
   const { t } = useLanguage();

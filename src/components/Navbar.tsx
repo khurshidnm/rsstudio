@@ -10,7 +10,11 @@ const NAV_LINKS = [
   { href: '#contact', key: 'contact' as const },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onBookClick: () => void;
+}
+
+export function Navbar({ onBookClick }: NavbarProps) {
   const { t, lang, setLang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -43,9 +47,9 @@ export function Navbar() {
       </div>
 
       <div className={styles.rightGroup}>
-        <a href="#contact" className={styles.cta}>
+        <button type="button" className={styles.cta} onClick={onBookClick}>
           {t.nav.cta}
-        </a>
+        </button>
         <button
           type="button"
           className={styles.menuToggle}

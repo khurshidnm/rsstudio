@@ -1,13 +1,9 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { useReveal } from '../hooks/useReveal';
 import { TelegramIcon, InstagramIcon, MapPinIcon } from './icons/SocialIcons';
+import { ContactButtons } from './ContactButtons';
+import { PHONE_E164, PHONE_DISPLAY, MAP_URL, TELEGRAM_URL, INSTAGRAM_URL } from '../data/contactInfo';
 import styles from './Contact.module.css';
-
-const PHONE_E164 = '+998998997476';
-const PHONE_DISPLAY = '+998 99 899 74 76';
-const MAP_URL = 'https://yandex.com/maps/-/CTF1r6O4';
-const TELEGRAM_URL = 'https://t.me/rsstudio_uz';
-const INSTAGRAM_URL = 'https://www.instagram.com/rsstudio_uz/';
 
 export function Contact() {
   const { t } = useLanguage();
@@ -64,13 +60,7 @@ export function Contact() {
           <h3 className={styles.panelHeading}>{t.contact.panelHeading}</h3>
           <p className={styles.panelSub}>{t.contact.panelSub}</p>
 
-          <a href={TELEGRAM_URL} target="_blank" rel="noopener" className={styles.telegramBtn}>
-            <TelegramIcon size={22} /> {t.contact.telegramBtn}
-          </a>
-
-          <a href={`tel:${PHONE_E164}`} className={styles.callBtn}>
-            <span className={styles.btnIcon}>☎</span> {t.contact.callBtn}
-          </a>
+          <ContactButtons />
 
           <div className={styles.divider} />
 
